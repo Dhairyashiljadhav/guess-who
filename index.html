@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Guessing Game!</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f9; color: #333; text-align: center; padding: 50px; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: inline-block; }
+        img { width: 300px; height: 300px; object-fit: cover; border-radius: 10px; }
+        input[type="text"] { padding: 10px; width: 200px; font-size: 16px; margin-top: 20px; border: 1px solid #ccc; border-radius: 5px; }
+        button { padding: 10px 20px; font-size: 16px; background-color: #0078D4; color: white; border: none; border-radius: 5px; cursor: pointer; margin-left: 10px; }
+        button:hover { background-color: #005a9e; }
+        #result { display: none; margin-top: 20px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <h1>Whose Birthday is it Today? 🎂</h1>
+    
+    <div class="card" id="gameArea">
+        <img id="childPhoto" src="child.png" alt="Childhood Photo">
+        <br>
+        <input type="text" id="userGuess" placeholder="Type your guess here...">
+        <button onclick="revealAnswer()">Submit</button>
+    </div>
+
+    <div class="card" id="resultArea" style="display: none;">
+        <h2>You guessed: <span id="displayGuess"></span></h2>
+        <h2>It's actually... Alice! 🎉</h2>
+        <img id="adultPhoto" src="adult.png" alt="Current Photo">
+    </div>
+
+    <script>
+        function revealAnswer() {
+            // Get what the user typed
+            const guess = document.getElementById('userGuess').value;
+            
+            // Hide the game area
+            document.getElementById('gameArea').style.display = 'none';
+            
+            // Show the result area
+            document.getElementById('resultArea').style.display = 'block';
+            document.getElementById('displayGuess').innerText = guess;
+        }
+    </script>
+</body>
+</html>
